@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Отчёт по аудиту рабочего пространства — Молостов В.Н.</title>
+  <style>
+    :root{
+      --bg:#f4f7fc; --card:#ffffff; --text:#18212f; --muted:#5f6b7a; --line:#dde6f0;
+      --primary:#2457d6; --primary2:#4f86ff; --soft:#ecf3ff; --green:#0f766e; --warn:#9a6700;
+      --shadow:0 14px 36px rgba(24,33,47,.10); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:linear-gradient(180deg,#f7faff 0%, #f2f5fb 100%);line-height:1.58;}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px 18px 56px;}
+    .hero{background:linear-gradient(135deg,#1f4ec9 0%, #3a76ff 100%);color:#fff;border-radius:28px;padding:28px 26px;box-shadow:var(--shadow);}
+    .eyebrow{display:inline-block;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:14px;}
+    h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.08;}
+    .hero p{margin:14px 0 0;max-width:860px;font-size:17px;opacity:.98;}
+    .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+    .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:14px;font-weight:700;transition:.2s ease;border:1px solid transparent;cursor:pointer;}
+    .btn.primary{background:#fff;color:#1f4ec9;}
+    .btn.secondary{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.20);}
+    .section{margin-top:18px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #edf2f8;padding:24px 22px;}
+    .section h2{margin:0 0 10px;font-size:26px;line-height:1.15;}
+    .lead{margin:0 0 14px;color:var(--muted);font-size:16px;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .card{border:1px solid var(--line);border-radius:18px;padding:16px;background:#fff;}
+    .card h3{margin:0 0 8px;font-size:19px;}
+    .field, textarea, input[type="text"]{
+      width:100%; border:1px solid var(--line); border-radius:14px; padding:12px 14px;
+      font:inherit; color:var(--text); background:#fff;
+    }
+    textarea{min-height:120px; resize:vertical;}
+    .small{min-height:90px;}
+    .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .sum-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;}
+    .sum-card strong{display:block;font-size:14px;color:var(--muted);}
+    .big{font-size:34px;font-weight:800;color:var(--primary);line-height:1;margin-top:8px;}
+    .score-text{font-weight:600;color:var(--green);}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .gallery-item{
+      border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#fff;
+      transition:transform 0.2s ease;
+    }
+    .gallery-item:hover{transform:scale(1.01);}
+    .gallery-img{
+      width:100%; height:260px; object-fit:cover; display:block; background:#f0f2f5;
+    }
+    .gallery-caption{
+      padding:12px; font-size:14px; color:var(--muted); background:#fafcff;
+      border-top:1px solid var(--line); text-align:center;
+    }
+    .note{border-radius:18px;padding:16px 18px;border:1px solid #d6ebdf;background:#f1fcf6;}
+    .note strong{color:var(--green);}
+    .footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px;}
+    @media (max-width:900px){.grid,.summary,.gallery{grid-template-columns:1fr;}}
+    @media print{
+      body{background:#fff}
+      .hero,.section{box-shadow:none}
+      .btn,.nav{display:none !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Итоговый отчёт</div>
+      <h1>Аудит рабочего пространства и проект улучшения</h1>
+      <p>Заполнено на основе реальной оценки рабочего места по чек-листу эргономики, техники и организации пространства.</p>
+      <div class="nav">
+        <a class="btn primary" href="#" onclick="window.print();return false;">Сохранить как PDF / печать</a>
+      </div>
+    </section>
+ 
+    <section class="section">
+      <h2>1. Общая информация</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>ФИО / автор</h3>
+          <input type="text" id="studentName" class="field" value="Молостов Владимир Николаевич" />
+        </div>
+        <div class="card">
+          <h3>Объект анализа</h3>
+          <input type="text" id="objectName" class="field" value="Домашнее рабочее место на базе ноутбука (учебно-рабочая зона)" />
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <h3>Назначение рабочего пространства</h3>
+        <textarea id="purpose">Моё рабочее место используется для учёбы (чтение статей, книг, разбор ошибок, просмотр обучающих видео), документооборота, аналитики (изучение данных и отчётов), видеосвязи, а также для программирования и работы с графикой при необходимости. Основное устройство — ноутбук, что позволяет сохранять мобильность и экономить место.</textarea>
+      </div>
+    </section>
+ 
+    <section class="section">
+      <h2>2. Итоги чек-листа</h2>
+      <div class="summary">
+        <div class="sum-card"><strong>Набрано баллов</strong><div class="big">59</div></div>
+        <div class="sum-card"><strong>Максимум</strong><div class="big">92</div></div>
+        <div class="sum-card"><strong>Процент</strong><div class="big">64%</div></div>
+        <div class="sum-card"><strong>Результат</strong><div style="margin-top:8px; font-weight:700; color:#0f766e;">Хорошая организация, есть точки для улучшения</div></div>
+      </div>
+    </section>
+ 
+    <section class="section">
+      <h2>3. Ключевые наблюдения</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Сильные стороны</h3>
+          <textarea id="strengths" class="small">1. Компактность и мобильность — ноутбук занимает мало места, его легко переместить или убрать со стола.
+2. Отсутствие лишних проводов — благодаря использованию ноутбука и беспроводной мыши количество кабелей сведено к минимуму, нет путаницы под руками.
+3. Достаточная производительность для основных задач (объём ОЗУ 16+ ГБ), позволяющая работать с браузером, мессенджерами и офисными приложениями без зависаний.</textarea>
+        </div>
+        <div class="card">
+          <h3>Проблемные зоны</h3>
+          <textarea id="problems" class="small">1. Острая нехватка места на столе — ноутбук, внешняя клавиатура, мышь и документы едва помещаются; локти свисают с края стола.
+2. Некомфортное положение экрана — экран ноутбука расположен слишком низко, чтобы держать спину ровно, приходится наклоняться или сутулиться.
+3. Плохое освещение и блики — из-за бокового света на матовом экране появляются отражения, утомляющие глаза.
+4. Отсутствие подставки для рук — запястья испытывают постоянное напряжение при работе с клавиатурой.</textarea>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <h3>Три улучшения с наибольшим эффектом</h3>
+        <textarea id="improvements">1. Приобрести подставку для ноутбука с регулировкой угла и высоты — поднимет экран до уровня глаз, снимет нагрузку с шеи и спины.
+2. Организовать дополнительное локальное освещение (настольная лампа с матовым рассеивателем, тёплый/нейтральный свет) — уберёт блики и снизит усталость глаз.
+3. Освободить рабочую поверхность: использовать вертикальную подставку для ноутбука в закрытом виде либо перейти на док-станцию, чтобы убрать лишние предметы со стола.</textarea>
+      </div>
+    </section>
+ 
+    <section class="section">
+      <h2>4. Проект улучшения</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Что можно улучшить без существенных затрат</h3>
+          <textarea id="noBudget" class="small">• Поднять ноутбук на уровень глаз при помощи стопки книг или плотной коробки — временное решение для правильной осанки.
+• Переставить стол или изменить угол ноутбука относительно окна, чтобы убрать блики на экране.
+• Убрать все лишние предметы со стола (канцелярию, декор, бумаги), оставив только ноутбук, мышь и ежедневник.
+• Использовать внешнюю клавиатуру и мышь, а сам ноутбук поставить на подставку в закрытом виде — освободит до 40% пространства на столе.
+• Организовать единый кабель питания: закрепить зарядное устройство под столом или в кабель-канале, чтобы провод не мешал движению.</textarea>
+        </div>
+        <div class="card">
+          <h3>Что потребует бюджета, но даст заметный эффект</h3>
+          <textarea id="withBudget" class="small">• Регулируемая подставка для ноутбука с вентиляцией (от 1200 ₽) — поднимет экран, улучшит охлаждение.
+• Настольная светодиодная лампа без мерцания, на гибком кронштейне (от 1500 ₽) — направленный свет без бликов.
+• Компактная док-станция с USB-C — сократит количество разъёмов и позволит подключить внешний монитор одним кабелем.
+• Внешний монитор 22-24" с регулировкой по высоте — решение и проблемы низкого экрана, и нехватки площади (основной ноутбук можно убрать в закрытом виде).
+• Эргономичная клавиатура с подставкой для запястий (бюджетный вариант 800–1500 ₽) — снизит нагрузку на кисти.</textarea>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <h3>Обоснование проекта</h3>
+        <textarea id="justification">Предложенные улучшения нацелены на решение двух главных проблем: дефицита рабочей поверхности и неудобного положения экрана ноутбука.
+ 
+1. Эргономика. Подставка для ноутбука поднимает экран до уровня глаз, избавляя от наклонов головы и напряжения в шейном отделе. Освобождение стола от лишних предметов позволяет комфортно расположить руки, предотвращает синдром запястного канала. Дополнительное освещение убирает блики и снижает утомляемость глаз (особенно актуально при вечерней работе).
+ 
+2. Производительность. Борьба с дефицитом места напрямую влияет на скорость работы — не приходится постоянно перекладывать документы или искать место для мыши. Правильное освещение и положение экрана сокращают количество ошибок при вводе данных и чтении текстов.
+ 
+3. Срок службы техники. Подставка с вентиляцией улучшает охлаждение ноутбука, что продлевает жизнь компонентов. Док-станция уменьшает износ разъёмов из-за частого подключения/отключения кабелей.
+ 
+4. Бюджетная рациональность. Подставка и лампа — недорогие инвестиции (суммарно до 3000 ₽), которые окупаются комфортом и здоровьем. В отличие от полной замены компьютера, эти решения точечно устраняют главные ограничения мобильного рабочего места.</textarea>
+      </div>
+    </section>
+ 
+    <section class="section">
+      <h2>5. Визуальные материалы</h2>
+      <p class="lead">Реальные фотографии рабочего пространства — компактная конфигурация на базе ноутбука с минимальным количеством проводов.</p>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img class="gallery-img" src="https://i.ibb.co/5hVqGH5h/image-10-06-26-03-24.png" alt="Общий вид рабочего места с ноутбуком" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'260\' viewBox=\'0 0 400 260\'%3E%3Crect width=\'400\' height=\'260\' fill=\'%23f0f2f5\'/%3E%3Ctext x=\'200\' y=\'130\' text-anchor=\'middle\' fill=\'%23999\' font-size=\'14\'%3EФото 1%3C/text%3E%3C/svg%3E';">
+          <div class="gallery-caption">Общий вид: на столе ноутбук, беспроводная мышь и пара необходимых аксессуаров. Видно, что ноутбук — центральное устройство, проводов практически нет, но поверхность стола перегружена из-за маленьких габаритов.</div>
+        </div>
+        <div class="gallery-item">
+          <img class="gallery-img" src="https://i.ibb.co/xS4XKVjn/image-10-06-26-03-24-1.png" alt="Организация кабелей — только один провод питания" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'260\' viewBox=\'0 0 400 260\'%3E%3Crect width=\'400\' height=\'260\' fill=\'%23f0f2f5\'/%3E%3Ctext x=\'200\' y=\'130\' text-anchor=\'middle\' fill=\'%23999\' font-size=\'14\'%3EФото 2%3C/text%3E%3C/svg%3E';">
+          <div class="gallery-caption">Организация кабелей: к ноутбуку подключён только один кабель питания — зарядное устройство. Благодаря беспроводной периферии (мышь/клавиатура) нет спутанных проводов, но это не решает проблему нехватки места на столе.</div>
+        </div>
+      </div>
+      <div class="note" style="margin-top:16px;">
+        <strong>📸 Что видно на фото:</strong> На первом снимке — общая конфигурация: ноутбук стоит прямо на столе, вокруг минимальный набор предметов. Главный плюс — почти полное отсутствие проводов (только зарядка). Минус — экран расположен низко, стол маленький, локтям не хватает опоры. На втором фото показана аккуратная кабельная разводка: единственный кабель питания закреплён сбоку, не свисает под ногами, но при этом поверхность стола остаётся тесной — яркий пример компромисса между минимализмом в проводах и эргономикой.
+      </div>
+    </section>
+ 
+    <section class="section">
+      <h2>6. Итоговый вывод</h2>
+      <textarea id="finalConclusion">Рабочее пространство на базе ноутбука набрало 59 баллов из 92 (64%), что соответствует оценке «Хорошая организация, есть точки для улучшения».
+ 
+Конфигурация имеет явные сильные стороны: мобильность, почти полное отсутствие проводов, достаточная оперативная память для основных рабочих сценариев (учёба, аналитика, видеосвязь, программирование). Однако из-за маленькой площади стола и низкого расположения экрана возникают эргономические риски — напряжение в шее, спине и запястьях, а также быстрая утомляемость глаз из-за бликов.
+ 
+Главные достоинства:
+• Компактность и минимум кабелей — рабочее место легко поддерживать в чистоте;
+• Хорошая производительность ноутбука для заявленных задач.
+ 
+Основные ограничения:
+• Критическая нехватка горизонтальной поверхности (локти и кисти не имеют полноценной опоры);
+• Экран ноутбука слишком низко — приходится сутулиться;
+• Отсутствие регулируемого освещения → блики на экране.
+ 
+Рекомендованные улучшения:
+• Без затрат: убрать всё лишнее со стола, использовать подручные средства для поднятия ноутбука, изменить положение относительно окон.
+• С бюджетом: приобрести регулируемую подставку для ноутбука (1200–2000 ₽) и настольную лампу с матовым рассеивателем (1500 ₽). В перспективе рассмотреть внешний монитор с кронштейном — это полностью решит проблему и низкого экрана, и дефицита места (ноутбук можно убрать в закрытом виде).
+ 
+Эти меры позволят превратить мобильное, но тесное рабочее место в полноценную эргономичную зону без существенных вложений, сохранив главное преимущество — минимум проводов и порядок на столе.</textarea>
+      <div class="note" style="margin-top:14px;"><strong>Совет:</strong> главный вывод по итогам аудита — при всех плюсах ноутбука (мобильность, чистота кабелей) наиболее критичной проблемой остаётся недостаток пространства и низкое положение экрана. Даже простая подставка способна кардинально улучшить осанку и комфорт работы.</div>
+    </section>
+ 
+    <div class="footer">
+      Отчёт подготовлен в рамках дисциплины «Проектирование IT-инфраструктуры».<br>
+      Все выводы основаны на чек-листе оценки рабочего места: 59 баллов / 92 максимум (64%) — Хорошая организация, есть точки для улучшения.
+    </div>
+  </div>
+ 
+<script>
+function saveReport(){
+  const ids = ['studentName','objectName','purpose','strengths','problems','improvements','noBudget','withBudget','justification','finalConclusion'];
+  const payload = {};
+  ids.forEach(id => payload[id] = document.getElementById(id).value);
+  localStorage.setItem('workspaceReportDraft', JSON.stringify(payload));
+}
+ 
+function loadReport(){
+  const raw = localStorage.getItem('workspaceReportDraft');
+  if(!raw) return;
+  try{
+    const data = JSON.parse(raw);
+    Object.entries(data).forEach(([k,v]) => {
+      const el = document.getElementById(k);
+      if(el && el.value === '') el.value = v || '';
+    });
+  } catch(e){}
+}
+ 
+document.querySelectorAll('textarea, input[type="text"]').forEach(el => el.addEventListener('input', saveReport));
+loadReport();
+</script>
+</body>
+</html>
